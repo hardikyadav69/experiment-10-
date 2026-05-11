@@ -1,0 +1,26 @@
+# Netlify configuration for Lumina Book Manager (Static Frontend)
+# This file tells Netlify where the static files live and sets up
+# SPA redirect rules so direct URL access always serves index.html.
+
+[build]
+  # Only publish the public/ subdirectory — this is the static frontend
+  publish = "public"
+
+  # No build command needed — pure static HTML/CSS/JS
+  command = ""
+
+# Redirect all routes to index.html (Single Page App fallback)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com https://unpkg.com; img-src 'self' data:; connect-src 'self' https://*.onrender.com;"
